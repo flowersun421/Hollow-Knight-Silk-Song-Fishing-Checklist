@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>悲恸之海 · 钓鱼图鉴</title>
+<style>
+:root{color-scheme:dark;--bg:#07121b;--panel:#102331;--line:#284250;--ink:#e9f4f7;--dim:#acc1cb;--aqua:#79e0cd;--gold:#f6d789;--rust:#ffc195;--blue:#a8d3ff;--base:#bdd9cc;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(60rem 27rem at 58% 0%,#193b4b 0%,transparent 75%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--aqua);text-underline-offset:3px} button,input,select{font:inherit} [hidden]{display:none!important}
+.wrap{max-width:1000px;margin:auto;padding:0 clamp(14px,3.5vw,36px)}
+.hero{position:relative;overflow:hidden;min-height:194px;padding:35px 0 24px;isolation:isolate}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.18em;font-weight:750;margin:0 0 10px}
+h1{margin:0;font-size:clamp(36px,6.8vw,60px);letter-spacing:.05em;line-height:1.13;font-weight:800}
+.sub{margin:12px 0 0;color:var(--dim);font-size:14px;max-width:32rem}
+.emblem{position:absolute;right:2%;top:12%;width:min(25vw,220px);height:auto;opacity:.37;z-index:-1;color:var(--aqua)}
+.status{padding:18px clamp(14px,3vw,23px);background:linear-gradient(120deg,#152e3c,#0e2331);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:15px}
+.counter{display:flex;align-items:baseline;align-content:center;gap:7px;flex-wrap:wrap}
+.counter small{color:var(--dim);font-weight:650}.counter strong{font-size:32px;color:var(--aqua);font-variant-numeric:tabular-nums;line-height:1.15}.counter b{color:var(--dim);font-weight:450}
+.progressbar{margin:11px 0 12px;appearance:none;width:100%;height:7px;border:0;border-radius:999px;background:#263b46;overflow:hidden}
+.progressbar::-webkit-progress-bar{background:#263b46}.progressbar::-webkit-progress-value{background:linear-gradient(90deg,#469eaf,var(--aqua));border-radius:999px}.progressbar::-moz-progress-bar{background:var(--aqua)}
+.milestones{display:flex;gap:6px 10px;flex-wrap:wrap}.milestones span{color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px}.milestones span.reached{color:var(--aqua);border-color:#447f78}
+.legend{margin:0 0 16px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:var(--dim);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;border:1px solid currentColor;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:650;white-space:nowrap;line-height:1.6}
+.n{color:var(--base)} .l{color:var(--rust)} .b{color:var(--blue)}
+.toolbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px;background:#102331;border:1px solid var(--line);border-radius:14px;box-shadow:0 9px 25px #050e16a8}
+.control{display:flex;gap:6px;align-items:center}.control.search{flex:1 1 225px}
+.control input[type=search],select,button{min-height:38px;border:1px solid #355361;border-radius:8px;background:#0a1a25;color:var(--ink);padding:6px 9px}
+.control input[type=search]{width:100%;min-width:0}.control input::placeholder{color:var(--dim)}
+button{cursor:pointer;font-weight:650}button:hover{background:#22414c} .switch{display:flex;align-items:center;gap:5px;cursor:pointer;min-height:38px;padding:0 5px;font-size:13px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.result{min-height:22px;color:var(--dim);font-size:13px;margin:10px 2px}
+.region{border:1px solid var(--line);border-radius:var(--radius);background:#102431;margin:0 0 13px;overflow:hidden}
+.region-head{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 15px;background:#153344;border-bottom:1px solid var(--line)}
+h2{margin:0;font-size:19px;letter-spacing:.04em}.region-count{color:var(--aqua);font-size:13px;font-variant-numeric:tabular-nums}
+.pool{padding:12px 14px}.pool+.pool{border-top:1px dashed #2d4957}
+.pool-head{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+h3{margin:0;font-size:14px;color:var(--ink);font-weight:760}.num{color:var(--gold);font:12px ui-monospace,Consolas,monospace}
+.pool-note{color:var(--dim);font-size:12px;margin:0 0 10px}
+.fish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:6px}
+.fish{display:grid;grid-template-columns:19px 2.05ch minmax(0,1fr) auto;gap:8px;align-items:center;min-height:43px;border:1px solid #2a4351;border-radius:9px;background:#0b1e29;padding:5px 8px;cursor:pointer}
+.fish:hover{border-color:#688a93;background:#143442}.fish.done{background:#142e32;border-color:#325452}.fish.done .fish-name{color:#9ebeba}
+.fish input,.switch input{accent-color:var(--aqua);margin:0;width:17px;height:17px;cursor:pointer}.fish .num{color:#b2c2c8;text-align:center}
+.fish-name{font-size:14px;overflow-wrap:anywhere;font-weight:630}
+.no-results{border:1px dashed var(--line);padding:18px;border-radius:12px;color:var(--dim)}
+footer{border-top:1px solid var(--line);margin:24px 0 0;padding:18px 0 32px;color:var(--dim);font-size:13px}
+footer p{margin:0 0 8px}.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#save-state{min-height:1.5em;margin-top:7px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:590px){.hero{padding-top:26px;min-height:160px}.toolbar{gap:7px}.control.search{flex-basis:100%}.control select{max-width:40vw}.pool{padding:10px}.fish-grid{grid-template-columns:1fr}.pool-note{line-height:1.5}}
+@media print{body,.region,.pool,.fish,.region-head{background:white;color:black}.toolbar,.tools,.emblem{display:none}.region{break-inside:avoid}.fish-name,h1,h2,h3,.region-count,.tag{color:#111!important}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+<p class="eyebrow">丝之歌 · 捕捞者手记</p>
+<h1>悲恸之海钓鱼图鉴</h1>
+<p class="sub">按区域找钓点，按鱼饵补图鉴。同一种鱼在不同钓点勾一次就够。</p>
+<svg class="emblem" aria-hidden="true" viewBox="0 0 240 145" fill="none"><path d="M22 80Q65 23 135 64L190 32L188 104L136 83Q60 129 22 80Z" stroke="currentColor" stroke-width="2"/><path d="M21 80Q67 63 137 75M118 57l-15-22 34 19m-44 40 12 19 19-23M12 119c19 0 19-9 38-9s19 9 38 9 19-9 38-9 19 9 38 9 19-9 38-9M51 133c18 0 18-8 36-8s18 8 36 8 18-8 36-8 18 8 36 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="65" cy="70" r="4" fill="currentColor"/><circle cx="211" cy="23" r="5" stroke="currentColor"/><circle cx="225" cy="12" r="3" stroke="currentColor"/></svg>
+</header>
+<section class="status" aria-label="总收集进度">
+<div class="counter" id="count-text" aria-live="polite"><small>已钓到</small> <strong id="caught">0</strong> <b>/ 60 种</b></div>
+<progress class="progressbar" id="progress" max="60" value="0" aria-label="总收集进度"></progress>
+<div class="milestones" id="milestones"><span data-min="12">12 · 捕捞者仪式</span><span data-min="22">22 · 熔岩饵</span><span data-min="36">36 · 蓝血饵</span><span data-min="60">60 · 全收集</span></div>
+</section>
+<p class="legend"><span class="tag n">普通饵</span><span class="tag l">熔岩饵</span><span class="tag b">蓝血饵</span><span>标注的是该钓点的推荐用饵。普通鱼也能用蓝血饵钓，熔岩水面必须用熔岩饵。</span></p>
+<div class="toolbar" aria-label="筛选钓鱼图鉴">
+<label class="control search"><span class="sr">搜索</span><input id="search" type="search" placeholder="搜索鱼名、编号或钓点"></label>
+<label class="control"><span class="sr">区域</span><select id="region"><option value="">全部区域</option></select></label>
+<label class="control"><span class="sr">鱼饵</span><select id="bait"><option value="">全部鱼饵</option><option value="n">普通饵</option><option value="l">熔岩饵</option><option value="b">蓝血饵</option></select></label>
+<label class="switch"><input id="remaining" type="checkbox">只看未钓</label>
+<button type="button" id="clear" hidden>清除筛选</button>
+</div>
+<p class="result" id="result" aria-live="polite"></p>
+<main id="catalog" aria-label="按区域排列的鱼种">
+<noscript><p class="no-results">勾选需要浏览器运行 JavaScript。请下载 HTML 后用 Edge、Chrome 或 Firefox 打开，而不是文件预览。</p></noscript>
+</main>
+<p id="none" class="no-results" hidden>没有符合条件的鱼。试试清除筛选。</p>
+<footer>
+<p>整理自小黑盒喵喵猫扑子的 <a href="https://www.xiaoheihe.cn/app/bbs/link/558c72f534ff" target="_blank" rel="noopener noreferrer">《丝之歌钓鱼图鉴及点位》</a>。编号沿用原帖，收录其 27 个推荐钓点和少量补钓提示。集齐 60 种需要推进到第三幕。</p>
+<p>勾选保存在当前浏览器。同一浏览器打开同一路径可找回进度，换浏览器、移动 HTML 或清理数据前可导出备份。</p>
+<div class="tools"><button id="export" type="button">导出进度</button><button id="import" type="button">导入进度</button><input id="backup" type="file" accept=".json,application/json" hidden></div>
+<p id="save-state" role="status"></p>
+</footer>
+</div>
+<script id="fish-data" type="application/json">{"names":["纺鳍","黏液虫","斯奎布幼虫","飞鳞","海洋克里格","盐海胆","丘贡","壳隐士","荚隐士","锥隐士","绯红格伦迪斯","生质异化的斯奎布幼虫","水啄虫","生质埃拉","索莎","莉德拉","劳玛","海凝胶","生质异化的凝胶","生质虫","巨型海凝胶","贵妇纱虫","苔蒲虫","潘德拉幼虫","恰斯克","髓丘虫","博恩","熔甲虫","宝甲虫","熔岩蛞蝓幼虫","斯库克林","萨罗尼亚","灰叶虫","破布虫","斯奎霸","乌格利","滑水者幼虫","水生碎裂者","曼达拉","仆从利斯","镀金纺鳍","天使鳍","斯梅格","碎甲鳍","硬壳海胆","奥卡拉卡拉","涅米奈特","巨型涅米奈特","疾走虫","泥唇虫","沼栖飞蚋幼虫","莫格","沼蛆幼虫","金囊虫","酸涎飞蚋幼虫","戈拉格","白翼虫","荚蕾","芙露虫","绿叶虫"],"regions":[["纺络湾",[[1,"镇边","n",[2,3,5],""]]],["蛤咬湾",[[2,"湾内","n",[5,6,11],""]]],["大石柱群",[[3,"石柱水域","n",[1,7,11],""]]],["尖滩礁",[[4,"中段","n",[8,9,10],"刚进入地图的潜水艇附近也是备选。"]]],["捕捞者木筏",[[5,"木筏水域","n",[4],"若剧情导致木筏点不可用，可在盐沫庄园补钓飞鳞。"]]],["苍湖",[[6,"苍湖水域","n",[57,58,59],""]]],["腐殖渠",[[7,"下层","n",[52,54,55,56],""]]],["腐汁泽",[[8,"围栏内","n",[53],""],[9,"下层","n",[50,51,52,54],""],["补","织巢水域／织巢咸水","n",[40],"原帖专门鱼池表另列这两个水面，也可在织巢下层钓。"]]],["罪途",[[10,"下层","n",[49,50,52],""]]],["灰沼",[[11,"鸦虫区","n",[33,34,35],""]]],["火灵竹丛",[[12,"竹丛水域","n",[33,36,49],""]]],["壳木林",[[13,"下层","n",[37,38,39,49],"水生碎裂者可改去上层靠钟道兽的池，原帖标注该处权重更高。"]]],["织巢",[[14,"下层","n",[24,40],""]]],["髓骨洞窟",[[15,"左侧熔岩","l",[25,26,27,28],"恰斯克也能在骸冢用普通饵补钓。"]]],["深坞",[[16,"下层熔岩","l",[28,29,30],""]]],["远野",[[17,"右侧熔岩","l",[28,31,44],""]]],["疾奔大师洞穴",[[18,"洞穴水域","n",[32,57],""]]],["大熔釜",[[19,"熔釜水域","l",[43,44],""]]],["圣堡",[[20,"塔区高处","n",[41,42],"原帖的专门鱼池表也列出塔区低处。"]]],["忆廊",[[21,"翠庭展区","n",[24,60],"在忆廊的翠庭展区钓，不是在无法带出鱼的翠庭忆境。"]]],["罪石牢狱",[[22,"牢狱水域","n",[45,49],""]]],["雪灵山",[[23,"高处","n",[46,47,48],"原帖推荐优先试最高处洞窟。"]]],["加莫加",[[24,"左岸","b",[12,13,14],""]]],["溺亡海渊",[[25,"上层","n",[15,16,17,18],"劳玛收线窗口短，原帖建议带负重指环。"],[25,"上层","b",[19,20],""],[26,"最深处","n",[21,22],""],[26,"最深处","b",[20],"首次在最深处用蓝血饵可能触发隐藏战。"]]],["骸冢",[[27,"骸冢水域","n",[23,25],"原帖补充：这里可用普通饵一起钓苔蒲虫、恰斯克。"]]]]}</script>
+<script>
+'use strict';
+const {names,regions}=JSON.parse(document.getElementById('fish-data').textContent);
+const get=x=>document.getElementById(x);
+const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};
+const key='silksong-sea-of-sorrow-fishing-v1';
+const baitNames={n:'普通饵',l:'熔岩饵',b:'蓝血饵'};
+const search=get('search'), reg=get('region'), bait=get('bait'), remaining=get('remaining'), saveState=get('save-state');
+const caught=new Set();
+const validId=x=>Number.isInteger(x)&&x>=1&&x<=names.length;
+let storageAvailable=true;
+try{
+  const probe=key+':check'; localStorage.setItem(probe,'1');localStorage.removeItem(probe);
+  const saved=JSON.parse(localStorage.getItem(key)||'[]');
+  if(Array.isArray(saved)) for(const id of saved) if(validId(id)) caught.add(id);
+}catch{storageAvailable=false;saveState.textContent='浏览器未允许本地保存，请使用「导出进度」备份。';}
+const refs=[];
+const rows=new Map();
+const format=id=>String(id).padStart(2,'0');
+const tag=k=>el('span','tag '+k,baitNames[k]);
+for(const [index,[name,pools]] of regions.entries()){
+  const opt=el('option',null,name);opt.value=String(index);reg.append(opt);
+  const section=el('section','region'),head=el('header','region-head'),h=el('h2',null,name),progress=el('span','region-count');
+  h.id='region-'+index;section.setAttribute('aria-labelledby',h.id);head.append(h,progress);section.append(head);
+  const pr=[],regionIds=new Set();
+  for(const [stop,location,k,ids,note] of pools){
+    const pool=el('div','pool'),ph=el('div','pool-head'),title=el('h3',null,location),num=el('span','num',typeof stop==='number'?'#'+format(stop):'补钓');
+    ph.append(num,title);pool.append(ph);if(note)pool.append(el('p','pool-note',note));
+    const grid=el('div','fish-grid');pool.append(grid);section.append(pool);
+    const rowrefs=[];
+    for(const id of ids){
+      regionIds.add(id);const row=el('label','fish'),check=el('input');check.type='checkbox';
+      check.setAttribute('aria-label',format(id)+' '+names[id-1]+'，'+name+' '+location+'，'+baitNames[k]);
+      row.append(check,el('span','num',format(id)),el('span','fish-name',names[id-1]),tag(k));grid.append(row);
+      const ref={row,check,id,term:[format(id),String(id),names[id-1],name,location,baitNames[k],note].join(' ').toLowerCase()};
+      rowrefs.push(ref);if(!rows.has(id))rows.set(id,[]);rows.get(id).push(ref);
+      check.addEventListener('change',()=>{if(check.checked)caught.add(id);else caught.delete(id);persist();paint();});
+    }
+    pr.push({pool,k,rowrefs});
+  }
+  refs.push({index,section,pr,progress,regionIds});get('catalog').append(section);
+}
+function persist(){
+  if(!storageAvailable)return;
+  try{localStorage.setItem(key,JSON.stringify([...caught].sort((a,b)=>a-b)));saveState.textContent='';}
+  catch{storageAvailable=false;saveState.textContent='无法写入浏览器存储，请使用「导出进度」备份。';}
+}
+function paint(){
+  get('caught').textContent=caught.size; get('progress').value=caught.size;
+  for(const node of get('milestones').children)node.classList.toggle('reached',caught.size>=Number(node.dataset.min));
+  const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean), selected=reg.value, bk=bait.value, only=remaining.checked;
+  const filtering=terms.length>0||selected!==''||bk!==''||only;
+  get('clear').hidden=!filtering;
+  const shown=new Set();let areaCount=0;
+  for(const group of refs){
+    const {index,section,pr,progress,regionIds}=group;
+    const inRegion=selected===''||selected===String(index);
+    const collected=[...regionIds].filter(id=>caught.has(id)).length;
+    progress.textContent=collected+' / '+regionIds.size+' 种';
+    let any=false;
+    for(const {pool,k,rowrefs} of pr){
+      let anyRow=false;
+      for(const {row,check,id,term} of rowrefs){
+        const checked=caught.has(id);
+        check.checked=checked;row.classList.toggle('done',checked);
+        const visible=inRegion&&(!bk||k===bk)&&(!only||!checked)&&terms.every(part=>term.includes(part));
+        row.hidden=!visible;
+        if(visible){shown.add(id);anyRow=true;}
+      }
+      pool.hidden=!anyRow;any=any||anyRow;
+    }
+    section.hidden=!any;if(any)areaCount++;
+  }
+  get('none').hidden=shown.size>0;
+  get('result').textContent=areaCount+' 个区域 · '+shown.size+' 种'+(filtering?'符合筛选':'水生虫');
+}
+for(const n of [reg,bait,remaining])n.addEventListener('change',paint);
+search.addEventListener('input',paint);
+get('clear').addEventListener('click',()=>{search.value=reg.value=bait.value='';remaining.checked=false;paint();search.focus();});
+get('export').addEventListener('click',()=>{
+  const body=JSON.stringify({format:key,caught:[...caught].sort((a,b)=>a-b)},null,2);
+  const url=URL.createObjectURL(new Blob([body],{type:'application/json'}));const a=el('a');a.href=url;a.download='悲恸之海-钓鱼进度.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+const backup=get('backup');get('import').addEventListener('click',()=>backup.click());
+backup.addEventListener('change',async()=>{
+  const file=backup.files[0];if(!file)return;
+  try{if(file.size>64000)throw Error();
+    const data=JSON.parse(await file.text());
+    if(data.format!==key||!Array.isArray(data.caught)||!data.caught.every(validId))throw Error();
+    for(const id of data.caught)caught.add(id);
+    persist();paint();saveState.textContent='已合并进度：'+caught.size+' 种。'+(storageAvailable?'':'此浏览器未允许本地保存。');
+  }catch{saveState.textContent='无法导入。请选择本页面导出的进度 JSON。';}
+  finally{backup.value='';}
+});
+paint();
+</script>
+</body>
+</html>
